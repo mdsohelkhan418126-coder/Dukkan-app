@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dukaan | JS Fundamentals Interactive App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            info: '#38bdf8',
+            success: '#4ade80',
+            danger: '#f87171',
+            warning: '#fbbf24',
+          },
+          borderRadius: {
+            'xl': '1rem',
+            '2xl': '1.5rem',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="p-4 md:p-8 lg:p-12">
+  <div class="max-w-6xl mx-auto">
+    
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+      <div>
+        <div class="flex items-center gap-3">
+          <h1 class="text-3xl font-bold tracking-tight">🏪 <span id="shop-name">Dukaan</span></h1>
+          <span id="app-version" class="px-2 py-0.5 bg-slate-800 rounded text-xs font-mono text-slate-400">v1.0.0</span>
+        </div>
+        <p class="text-slate-400 text-sm mt-1">Premium Groceries & Electronics</p>
+      </div>
+    </header>
+
+    <main class="relative">
+      
+      <!-- Shop View -->
+      <section id="shop-view" class="view-transition">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Product Catalog -->
+          <div class="lg:col-span-8">
+            <div id="low-stock-alert" class="hidden mb-6 p-4 bg-warning/10 border border-warning/20 rounded-xl text-warning text-sm flex items-center justify-between">
+              <span>⚠ <span id="low-stock-count">0</span> items low on stock</span>
+              <span class="text-[10px] font-mono opacity-60">checked via while loop</span>
+            </div>
+
+            <!-- Categories -->
+            <div id="category-filters" class="flex flex-wrap gap-2 mb-6">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Sidebar (Cart & Concept Links) -->
+          <div class="lg:col-span-4 space-y-6">
+            <!-- Cart Panel -->
+            <div class="glass p-6 rounded-2xl">
+              <div class="flex justify-between items-center mb-6">
+                <h2 class="text-lg font-semibold flex items-center gap-2">
+                  🛒 Cart <span id="cart-count" class="text-sm font-normal text-slate-400 hidden">(0 items)</span>
+                </h2>
+                <button id="clear-cart" class="text-xs text-danger hover:underline hidden">Clear</button>
+              </div>
+
+              <div id="cart-items" class="space-y-3 mb-6 max-h-[400px] overflow-y-auto">
+                <!-- Rendered by JS -->
+              </div>
+
+              <div id="cart-empty" class="py-12 text-center">
+                <div class="text-4xl mb-4">🛒</div>
+                <p class="text-slate-400 text-sm">Cart is empty</p>
+                <p class="text-[10px] font-mono text-slate-500 mt-2">3+ items → 8% · 5+ → 15%</p>
+              </div>
+
+              <div id="cart-summary" class="hidden border-t border-slate-700 pt-6 space-y-3">
+                <div id="savings-badge" class="hidden p-2 bg-success/10 border border-success/20 rounded-lg text-success text-xs text-center mb-4">
+                  🎉 You saved <span id="savings-amount">৳0</span> with bulk discount!
+                </div>
+                <div class="flex justify-between text-sm text-slate-400">
+                  <span>Subtotal</span>
+                  <span id="subtotal">৳0</span>
+                </div>
+                <div id="discount-row" class="hidden flex justify-between text-sm text-success font-medium">
+                  <span>Discount</span>
+                  <span id="total-discount">-৳0</span>
+                </div>
+                <div class="flex justify-between text-sm text-slate-400">
+                  <span id="tax-label">Tax (5%)</span>
+                  <span id="tax-amount">৳0</span>
+                </div>
+                <div class="flex justify-between text-lg font-bold border-t border-slate-700/50 pt-4 mt-2">
+                  <span>Total</span>
+                  <span id="grand-total">৳0</span>
+                </div>
+                <button id="checkout-btn" class="w-full mt-4 py-3 bg-info hover:bg-info/90 text-slate-900 font-bold rounded-xl transition-all shadow-lg shadow-info/20">
+                  Checkout →
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+    </main>
+
+    <footer class="mt-20 py-12 border-t border-slate-800 text-center">
+      <p class="text-slate-500 text-sm">Dukaan © 2024 • Premium Shopping Experience</p>
+    </footer>
+
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="glass max-w-md w-full p-8 rounded-3xl text-center transform scale-95 transition-transform duration-300">
+      <div class="text-6xl mb-6">🎉</div>
+      <h2 class="text-2xl font-bold mb-2">Order Successful!</h2>
+      <p class="text-slate-400 mb-8">Thank you for shopping at Dukaan. Your JavaScript learning journey continues!</p>
+      <button id="close-modal" class="w-full py-3 bg-slate-800 hover:bg-slate-700 rounded-xl font-semibold transition-colors">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
